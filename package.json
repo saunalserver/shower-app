@@ -1,0 +1,13 @@
+{
+  "name": "shower-app",
+  "version": "1.0.0",
+  "description": "Shower occupancy indicator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  }
+}

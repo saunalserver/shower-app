@@ -1,0 +1,25 @@
+[Unit]
+Description=Shower App - Family Occupancy Tracker
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+Group=YOUR_USER
+WorkingDirectory=/path/to/shower-app
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/path/to/shower-app/shower.log
+StandardError=append:/path/to/shower-app/shower.log
+
+# Security hardening (relaxed for compatibility)
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Resource limits
+MemoryMax=100M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
