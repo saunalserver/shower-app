@@ -1,22 +1,29 @@
 # Shower Status Tracker
 
-A simple, beautiful real-time shower occupancy tracker. Built with Node.js and WebSockets for family or shared housing use.
+A sleek, real-time occupancy monitor designed for shared households or offices. Built with a modern glassmorphism aesthetic, it provides instant visual feedback on bathroom availability across all connected devices.
 
-## Features
-- **Real-time Sync**: Uses WebSockets to update all connected devices instantly.
-- **Glassmorphism UI**: Beautiful, modern interface that changes color based on status (Blue = Free, Orange = Occupied).
-- **Auto-timeout**: Automatically clears status after 20 minutes to prevent 'ghost' sessions.
-- **Privacy First**: No authentication required for local use; profiles are selected via UI.
+## ✨ Key Features
+- **Instant Synchronization**: Powered by WebSockets for real-time status updates. When one person taps, everyone sees it instantly.
+- **Glassmorphism UI**: A beautiful, minimalist interface that dynamically changes its theme based on occupancy (✨ Blue for Free, 🚿 Orange for Occupied).
+- **Auto-Timeout**: Includes intelligent server-side monitoring that automatically clears sessions after a set duration (default: 20 mins) to prevent 'ghost' occupancy.
+- **Profile-Based Tracking**: Users select their profile once (saved locally), allowing the whole household to see who is currently using the facilities.
+- **Lightweight & Fast**: Built with a minimal Node.js/Express backend and a single-file vanilla JavaScript frontend for maximum performance and zero build-step overhead.
 
-## Tech Stack
+## 🛠️ Tech Stack
 - **Backend**: Node.js, Express
-- **Real-time**: WebSockets (ws)
-- **Frontend**: Vanilla HTML/CSS/JS
+- **Real-time**: WebSockets (`ws`)
+- **Frontend**: Vanilla HTML5, CSS3 (Glassmorphism), JavaScript
+- **Discovery**: Support for mDNS/Avahi local hostname discovery
 
-## Setup
-1. Clone the repository.
-2. Install dependencies: `npm install`
-3. Start the server: `npm start`
-4. Access via your server's IP or hostname on port 3000.
+## 🚀 Quick Start
+1. **Clone the repository**
+2. **Install dependencies**: `npm install`
+3. **Start the server**: `npm start`
+4. **Access**: Navigate to `http://<your-server-ip>:3000` on any device on your local network.
 
-See [nexus/QUICKREF.md](nexus/QUICKREF.md) for detailed deployment instructions.
+## 🔧 Customization
+- **Users**: Easily add or remove household members by editing the user buttons in `public/index.html`.
+- **Timeout**: Adjust the `TIMEOUT_MS` constant in `server.js` to change the auto-clear duration.
+
+## 🛡️ License
+MIT
