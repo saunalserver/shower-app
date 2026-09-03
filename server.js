@@ -8,7 +8,7 @@ const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
 const PORT = 3000;
-const TIMEOUT_MS = 20 * 60 * 1000; // 15 minutes
+const TIMEOUT_MS = 20 * 60 * 1000; // 20 minutes
 
 // Shower state
 let state = {
