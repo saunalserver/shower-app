@@ -3,16 +3,16 @@
 A sleek, real-time occupancy monitor designed for shared households or offices. Built with a modern glassmorphism aesthetic, it provides instant visual feedback on bathroom availability across all connected devices.
 
 ## ✨ Key Features
-- **Instant Synchronization**: Powered by WebSockets for real-time status updates. When one person taps, everyone sees it instantly.
+- **Instant Synchronization**: Powered by Server-Sent Events for real-time status updates. When one person taps, everyone sees it instantly (and the browser auto-reconnects for free).
 - **Glassmorphism UI**: A beautiful, minimalist interface that dynamically changes its theme based on occupancy (✨ Blue for Free, 🚿 Orange for Occupied).
 - **Auto-Timeout**: Intelligent server-side monitoring automatically clears sessions after a set duration (default: 20 mins) to prevent "ghost" occupancy.
 - **Profile-Based Tracking**: Users select their profile once (saved locally), allowing the whole household to see who is currently using the facilities.
 - **Local-First**: Runs entirely on your network. No accounts, no API keys, no data leaves your LAN.
-- **Lightweight & Fast**: Minimal Node.js/Express backend and a single-file vanilla JavaScript frontend for maximum performance and zero build-step overhead.
+- **Lightweight & Fast**: A single zero-dependency Node.js server (stdlib only — no `npm install` needed) and a single-file vanilla JavaScript frontend. ~15 MB RAM.
 
 ## 🛠️ Tech Stack
-- **Backend**: Node.js, Express
-- **Real-time**: WebSockets (`ws`)
+- **Backend**: Node.js stdlib (`http`) — **zero npm dependencies**
+- **Real-time**: Server-Sent Events (SSE) + plain `fetch` POSTs
 - **Frontend**: Vanilla HTML5, CSS3 (Glassmorphism), JavaScript
 - **Discovery**: mDNS/Avahi local hostname discovery (`.local` addresses)
 
@@ -31,11 +31,21 @@ The wizard asks for your port, session timeout, and the names + emojis of your h
 **Option B — Manual**
 
 ```bash
-npm install
-npm start
+node server.js   # that's it — no npm install, zero deps
 ```
 
-Then open `http://<your-server-ip>:3000` on any device on your local network.
+Then open the app on any device on your local network.
+
+## 📡 Access URLs
+
+| Where | URL |
+|---|---|
+| LAN, IP | `http://YOUR_SERVER_IP:3000` |
+| LAN, hostname | `http://saunalserver.local:3000` (or `http://saunalserver.local/shower` via Caddy) |
+| Tailscale, IP | `http://YOUR_TAILSCALE_IP:3000` |
+| Tailscale, hostname | `http://saunalserver:3000` (MagicDNS) or `http://saunalserver/shower` |
+
+The app binds `0.0.0.0:3000` and the frontend uses only relative paths, so it works identically direct or behind the `/shower` reverse-proxy path.
 
 ## ▶️ Usage
 

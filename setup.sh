@@ -74,9 +74,7 @@ echo ""
 # Installation
 read -p "Would you like to install dependencies now? (y/n): " install_choice
 if [[ "$install_choice" =~ ^[Yy]$ ]]; then
-    echo -e "${YELLOW}Installing dependencies...${NC}"
-    npm install
-    echo -e "${GREEN}Dependencies installed successfully!${NC}"
+    echo "No dependencies to install - this app runs on Node stdlib alone."
 fi
 
 echo ""

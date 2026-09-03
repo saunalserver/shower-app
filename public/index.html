@@ -63,16 +63,16 @@
 
     .bubble {
       position: absolute;
-      bottom: -100px;
+      top: 100%;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 50%;
+      will-change: transform;
       animation: rise linear infinite;
     }
 
     @keyframes rise {
       0% {
-        bottom: -100px;
-        transform: translateX(0);
+        transform: translate(0, 0);
         opacity: 0;
       }
       10% {
@@ -82,8 +82,7 @@
         opacity: 0.5;
       }
       100% {
-        bottom: 100vh;
-        transform: translateX(var(--drift));
+        transform: translate(var(--drift), -110vh);
         opacity: 0;
       }
     }
@@ -430,7 +429,6 @@
     const MAX_SHOWER_TIME = 20 * 60 * 1000;
 
     let currentUser = localStorage.getItem(STORAGE_KEY);
-    let ws = null;
     let showerState = { user: null, startTime: null };
     let timerInterval = null;
 
@@ -502,35 +500,26 @@
       }
     }
 
-    function connect() {
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      // Connect to /shower/ path to go through auth middleware
-      ws = new WebSocket(protocol + '//' + window.location.host + '/shower/');
+    // Relative paths so the app works at :3000/ and under a proxy path like /shower/
+    const es = new EventSource('events');
 
-      ws.onopen = () => {
-        connDot.classList.add('online');
-        connText.textContent = 'Live';
-      };
+    es.onopen = () => {
+      connDot.classList.add('online');
+      connText.textContent = 'Live';
+    };
 
-      ws.onclose = () => {
-        connDot.classList.remove('online');
-        connText.textContent = 'Reconnecting...';
-        setTimeout(connect, 2000);
-      };
+    es.onerror = () => {
+      connDot.classList.remove('online');
+      connText.textContent = 'Reconnecting...';
+      // EventSource reconnects on its own
+    };
 
-      ws.onerror = () => {
-        ws.close();
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-        if (data.type === 'state') {
-          showerState.user = data.user;
-          showerState.startTime = data.startTime;
-          updateUI();
-        }
-      };
-    }
+    es.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      showerState.user = data.user;
+      showerState.startTime = data.startTime;
+      updateUI();
+    };
 
     document.querySelectorAll('.user-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -550,12 +539,12 @@
     });
 
     actionBtn.addEventListener('click', () => {
-      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      if (!currentUser) return;
 
       if (showerState.user === currentUser) {
-        ws.send(JSON.stringify({ type: 'stop', user: currentUser }));
+        fetch('api/stop', { method: 'POST', body: JSON.stringify({ user: currentUser }) });
       } else if (!showerState.user) {
-        ws.send(JSON.stringify({ type: 'start', user: currentUser }));
+        fetch('api/start', { method: 'POST', body: JSON.stringify({ user: currentUser }) });
       }
 
       if (navigator.vibrate) navigator.vibrate([10, 50, 10]);
@@ -565,7 +554,6 @@
       greeting.textContent = `Hey ${currentUser}! 👋`;
       showScreen(mainScreen);
     }
-    connect();
     updateUI();
   </script>
 </body>

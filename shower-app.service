@@ -1,23 +1,20 @@
+# Copy to /etc/systemd/system/ then: sudo systemctl enable --now shower-app
 [Unit]
 Description=Shower App - Family Occupancy Tracker
 After=network.target
 
 [Service]
 Type=simple
-User=YOUR_USER
-Group=YOUR_USER
-WorkingDirectory=/path/to/shower-app
+User=saunalserver
+Group=saunalserver
+WorkingDirectory=/home/saunalserver/shower-app
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=10
-StandardOutput=append:/path/to/shower-app/shower.log
-StandardError=append:/path/to/shower-app/shower.log
-
-# Security hardening (relaxed for compatibility)
+StandardOutput=append:/home/saunalserver/shower-app/shower.log
+StandardError=append:/home/saunalserver/shower-app/shower.log
 NoNewPrivileges=true
 PrivateTmp=true
-
-# Resource limits
 MemoryMax=100M
 CPUQuota=50%
 
