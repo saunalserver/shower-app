@@ -40,10 +40,10 @@ Then open the app on any device on your local network.
 
 | Where | URL |
 |---|---|
-| LAN, IP | `http://YOUR_SERVER_IP:3000` |
-| LAN, hostname | `http://saunalserver.local:3000` (or `http://saunalserver.local/shower` via Caddy) |
-| Tailscale, IP | `http://YOUR_TAILSCALE_IP:3000` |
-| Tailscale, hostname | `http://saunalserver:3000` (MagicDNS) or `http://saunalserver/shower` |
+| LAN, IP | `http://<server-ip>:3000` |
+| LAN, hostname | `http://your-server.local:3000` (or `http://your-server.local/shower` via Caddy) |
+| Tailscale, IP | `http://<tailscale-ip>:3000` |
+| Tailscale, hostname | `http://your-server:3000` (MagicDNS) or `http://your-server/shower` |
 
 The app binds `0.0.0.0:3000` and the frontend uses only relative paths, so it works identically direct or behind the `/shower` reverse-proxy path.
 

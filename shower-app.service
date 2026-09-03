@@ -5,14 +5,14 @@ After=network.target
 
 [Service]
 Type=simple
-User=saunalserver
-Group=saunalserver
-WorkingDirectory=/home/saunalserver/shower-app
+User=YOUR_USER
+Group=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/shower-app
 ExecStart=/usr/bin/node server.js
 Restart=always
 RestartSec=10
-StandardOutput=append:/home/saunalserver/shower-app/shower.log
-StandardError=append:/home/saunalserver/shower-app/shower.log
+StandardOutput=append:/home/YOUR_USER/shower-app/shower.log
+StandardError=append:/home/YOUR_USER/shower-app/shower.log
 NoNewPrivileges=true
 PrivateTmp=true
 MemoryMax=100M
