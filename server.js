@@ -4,7 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const TIMEOUT_MS = 20 * 60 * 1000; // auto-clear after 20 min
 
 let state = { user: null, startTime: null };

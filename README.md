@@ -2,6 +2,12 @@
 
 A sleek, real-time occupancy monitor designed for shared households or offices. Built with a modern glassmorphism aesthetic, it provides instant visual feedback on bathroom availability across all connected devices.
 
+| **Pick your profile** | **Free** — ready to go | **Occupied** — live countdown |
+|---|---|---|
+| ![Profile selection screen](docs/img/select.png) | ![Main screen in free state, blue theme](docs/img/free.png) | ![Occupied state, orange theme with timer](docs/img/occupied.png) |
+
+One tap on any phone and every screen in the house flips between the two themes instantly.
+
 ## ✨ Key Features
 - **Instant Synchronization**: Powered by Server-Sent Events for real-time status updates. When one person taps, everyone sees it instantly (and the browser auto-reconnects for free).
 - **Glassmorphism UI**: A beautiful, minimalist interface that dynamically changes its theme based on occupancy (✨ Blue for Free, 🚿 Orange for Occupied).
@@ -62,7 +68,7 @@ Everything is configured in two constants at the top of [`server.js`](server.js)
 
 | Setting | Default | What it does |
 |---|---|---|
-| `PORT` | `3000` | Port the server listens on (all interfaces) |
+| `PORT` | `3000` | Port the server listens on (all interfaces; override with the `PORT` environment variable) |
 | `TIMEOUT_MS` | `20 * 60 * 1000` | Auto-clear an occupied session after 20 minutes |
 
 **Household members** are buttons in `public/index.html` between the
