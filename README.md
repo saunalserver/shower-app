@@ -2,9 +2,9 @@
 
 A sleek, real-time occupancy monitor designed for shared households or offices. Built with a modern glassmorphism aesthetic, it provides instant visual feedback on bathroom availability across all connected devices.
 
-| **Pick your profile** | **Free** — ready to go | **Occupied** — live countdown |
-|---|---|---|
-| ![Profile selection screen](docs/img/select.png) | ![Main screen in free state, blue theme](docs/img/free.png) | ![Occupied state, orange theme with timer](docs/img/occupied.png) |
+| **Live demo — tap on one phone, both flip instantly** | **First visit — pick your profile** |
+|---|---|
+| ![Two phones side by side: one taps I'm showering, both turn orange with a live countdown, then back to blue](docs/img/demo.gif) | ![Profile selection screen](docs/img/select.png) |
 
 One tap on any phone and every screen in the house flips between the two themes instantly.
 
